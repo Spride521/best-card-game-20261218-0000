@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vesper Weir — Raise the water. Hold the gate.</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage">
+  <!-- left rail -->
+  <aside id="rail">
+    <div id="brand">
+      <div id="brand-arches" aria-hidden="true"><span class="ba reed"></span><span class="ba bell"></span><span class="ba star"></span></div>
+      <h1>Vesper<br>Weir</h1>
+      <p id="tagline">Raise the water.<br>Hold the gate.</p>
+    </div>
+    <div id="scores">
+      <div class="score-block" id="score-foe-block">
+        <div class="score-name"><span class="dot foe-dot"></span>The Keeper</div>
+        <div class="score-row"><span class="score-num" id="score-foe">0</span><span class="score-target">/ 7 light</span></div>
+        <div class="light-pips" id="pips-foe"></div>
+      </div>
+      <div class="score-block" id="score-you-block">
+        <div class="score-name"><span class="dot you-dot"></span>You</div>
+        <div class="score-row"><span class="score-num" id="score-you">0</span><span class="score-target">/ 7 light</span></div>
+        <div class="light-pips" id="pips-you"></div>
+      </div>
+    </div>
+    <div id="turn-banner">Your move</div>
+    <div id="log" aria-label="Recent plays"></div>
+    <div id="rail-buttons">
+      <button id="btn-help" type="button">How to play</button>
+      <button id="btn-mute" type="button" aria-pressed="false">Sound on</button>
+      <button id="btn-restart" type="button">New duel</button>
+    </div>
+  </aside>
+
+  <!-- main table -->
+  <main id="table">
+    <section id="foe-zone">
+      <div id="foe-label">The Keeper's hand <span id="foe-deck" class="deck-count"></span></div>
+      <div id="foe-hand"></div>
+      <div id="foe-played" aria-live="polite"></div>
+    </section>
+
+    <section id="gates" aria-label="The three floodgates"></section>
+
+    <section id="you-zone">
+      <div id="hint" aria-live="polite">Pick a card to see what it adds.</div>
+      <div id="your-hand" aria-label="Your hand"></div>
+      <div id="you-label">Your hand <span id="you-deck" class="deck-count"></span>
+        <span id="keys-hint">keys 1–4 pick a card · ← → aim · Enter play · Esc cancel</span>
+      </div>
+    </section>
+  </main>
+
+  <!-- title overlay -->
+  <div id="title-screen" class="overlay">
+    <div id="title-arches" aria-hidden="true">
+      <div class="t-arch reed"><div class="t-panes"></div></div>
+      <div class="t-arch bell"><div class="t-panes"></div></div>
+      <div class="t-arch star"><div class="t-panes"></div></div>
+    </div>
+    <div id="title-water" aria-hidden="true"></div>
+    <div id="title-card">
+      <p class="title-kicker">A DUEL AT DUSK, OVER THREE FLOODGATES</p>
+      <h2>Vesper Weir</h2>
+      <p class="title-tag">Raise the water. Hold the gate.</p>
+      <div id="title-rules">
+        <div class="rule"><span class="rule-glyph reed-g">❦</span><p><b>Play one card</b> onto any gate. Its number is <b>strength</b> — <b>+2</b> if the suit matches the gate.</p></div>
+        <div class="rule"><span class="rule-glyph drop-g">◆</span><p>Every card also <b>raises the water</b>: low cards 1 drop, high cards 2. Watch the panes fill.</p></div>
+        <div class="rule"><span class="rule-glyph bell-g">◉</span><p>At <b>6 water</b> the gate releases. Whoever holds more strength there takes <b>2 light</b> (a tie: 1 each). First to <b>7 light</b> wins the evening.</p></div>
+      </div>
+      <div id="title-legend">
+        <span class="legend reed-l">❦ Reed gate</span>
+        <span class="legend bell-l">◉ Bell gate</span>
+        <span class="legend star-l">✦ Star gate</span>
+        <span class="legend-note">matching suit = +2 strength</span>
+      </div>
+      <button id="btn-play" type="button">Begin the duel</button>
+      <p class="title-foot">18 cards each · values 1–6 in three suits · you move first</p>
+    </div>
+  </div>
+
+  <!-- help overlay -->
+  <div id="help-screen" class="overlay hidden">
+    <div id="help-card">
+      <h3>How to play</h3>
+      <ul>
+        <li><b>Your deck:</b> 18 cards — values 1 to 6 in Reed ❦, Bell ◉ and Star ✦. The Keeper holds an identical deck. You keep a hand of 4.</li>
+        <li><b>On your turn</b> play one card onto any of the three gates, then draw back to 4 while your deck lasts.</li>
+        <li><b>Strength</b> is the card's number, plus <b>2</b> when its suit matches the gate it lands on. Strength is what wins a gate.</li>
+        <li><b>Water</b> is the clock: values 1–3 raise it 1 drop, values 4–6 raise it 2 drops (shown on each card). Six lit panes mean the gate is full.</li>
+        <li><b>Release:</b> the moment water reaches 6, the gate opens. More strength there earns <b>2 light</b>; a tie earns 1 light each. The gate then empties.</li>
+        <li><b>Winning:</b> first to <b>7 light</b>. If both arrive together, or the cards run out, higher light wins; then higher strength still standing on unopened gates; an exact tie goes to the second player (the Keeper holds the tiebreak token ◆).</li>
+        <li><b>Controls:</b> click a card, then a gate — or keys 1–4, arrow keys to aim, Enter to play, Esc to cancel. Hovering a gate previews exactly what your card would do.</li>
+      </ul>
+      <button id="btn-help-close" type="button">Back to the water</button>
+    </div>
+  </div>
+
+  <!-- end overlay -->
+  <div id="end-screen" class="overlay hidden">
+    <div id="end-card">
+      <p class="title-kicker" id="end-kicker">THE LAST GATE SETTLES</p>
+      <h2 id="end-title">You hold the weir</h2>
+      <p id="end-score">7 — 4</p>
+      <p id="end-caption"></p>
+      <button id="btn-again" type="button">Play again</button>
+    </div>
+  </div>
+
+  <div id="fx" aria-hidden="true"></div>
+</div>
+<script src="src/game.js"></script>
+</body>
+</html>
